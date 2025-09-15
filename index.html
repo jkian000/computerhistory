@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Computer Generations Timeline</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <audio id="bg-music" autoplay loop>
+        <source src="assets/jazz.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+    <button id="music-toggle">🔊 Music On/Off</button>
+
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fas fa-train"></i>CompHistoria Express
+            </div>
+            <button class="menu-toggle">☰</button>
+            <ul class="nav-links">
+                <li><a href="#timeline">Timeline</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="hero-timeline-bg">
+        <section class="hero">
+            <h1>COMPUTER HISTORY EXPRESS</h1>
+            <p>All aboard! Explore the fascinating journey of computer technology through generations</p>
+        </section>
+
+        <section class="timeline-container" id="timeline">
+            <div class="railway-track">
+                <div class="station-markers">
+                    <div class="station active" data-stop="0"></div>
+                    <div class="station" data-stop="1"></div>
+                    <div class="station" data-stop="2"></div>
+                    <div class="station" data-stop="3"></div>
+                    <div class="station" data-stop="4"></div>
+                    <div class="station" data-stop="5"></div>                
+                </div>
+                <div class="train-slider">
+                    <div class="train">
+                        <i class="fas fa-train"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="timeline-stations">
+                <div class="station-point" data-generation="1">
+                    <div class="station-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <div class="station-label">Early Development</div>
+                </div>
+
+                <div class="station-point" data-generation="2">
+                    <div class="station-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <div class="station-label">1st Gen (1940s-50s)</div>
+                </div>
+
+                <div class="station-point" data-generation="3">
+                    <div class="station-icon">
+                        <i class="fas fa-microchip"></i>
+                    </div>
+                    <div class="station-label">2nd Gen (1950s-60s)</div>
+                </div>
+
+                <div class="station-point" data-generation="4">
+                    <div class="station-icon">
+                        <i class="fas fa-memory"></i>
+                    </div>
+                    <div class="station-label">3rd Gen (1960s-70s)</div>
+                </div>
+
+                <div class="station-point" data-generation="5">
+                    <div class="station-icon">
+                        <i class="fas fa-desktop"></i>
+                    </div>
+                    <div class="station-label">4th Gen (1970s-90s)</div>
+                </div>
+
+                <div class="station-point" data-generation="6">
+                    <div class="station-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="station-label">5th Gen (1990s-Present)</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section class="content-area">
+        <!-- EARLY DEVELOPMENT -->
+        <div class="generation-content active" id="content-0">
+            <h2>Early Development Station</h2>
+            <p>The earliest tools for computation, like the abacus (~3000 BC) and Babbage's Analytical Engine (1837), 
+            laid the groundwork for mechanical and programmable computing. These inventions introduced the idea of structured computation, 
+            memory, and logical processing.</p>
+            
+            <div class="tech-features">
+                <div class="tech-card" onclick="openModal('abacusModal')">
+                    <h3>Abacus (~3000 BC, Mesopotamia/China)</h3>
+                    <p>One of the earliest tools for arithmetic, using beads and rods for calculations.</p>
+                </div>
+
+                <div class="tech-card" onclick="openModal('analyticalModal')">
+                    <h3><i class="fas fa-cogs"></i> Analytical Engine (1837)</h3>
+                    <p>Charles Babbage's design for a programmable mechanical computer with a "mill" and "store".</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- FIRST GENERATION -->
+        <div class="generation-content" id="content-1">
+            <h2>First Generation Station (1940s-1950s)</h2>
+            <p>The first generation of electronic computers, including ENIAC (1946) and early transistors (1947), 
+            used vacuum tubes and later transistors. These machines demonstrated the feasibility of large-scale 
+            electronic computing and enabled faster calculations for military and scientific purposes.</p>
+
+            <div class="tech-features">
+                <div class="tech-card" onclick="openModal('eniacModal')">
+                    <h3><i class="fas fa-server"></i> ENIAC (1946)</h3>
+                    <p>First fully electronic general-purpose computer, with 18,000 vacuum tubes.</p>
+                </div>
+
+                <div class="tech-card" onclick="openModal('transistorModal')">
+                    <h3><i class="fas fa-microchip"></i> Transistor (1947)</h3>
+                    <p>Smaller, faster, more reliable replacement for vacuum tubes. Used in computers from 1955 onward.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECOND GENERATION -->
+        <div class="generation-content" id="content-2">
+            <h2>Second Generation Station (1950s-1960s)</h2>
+            <p>Transistors and high-level programming languages defined this era. Computers like UNIVAC (1951), FORTRAN (1957), and COBOL 
+            (1959) became smaller, faster, and more reliable. Programming evolved, allowing humans to interact with machines using 
+            symbolic languages, leading to broader adoption in business and research.</p>
+            
+            <div class="tech-features">
+                <div class="tech-card" onclick="openModal('univacModal')">
+                    <h3><i class="fas fa-computer"></i> UNIVAC (June 14, 1951, USA)</h3>
+                    <p>The first commercial computer delivered to the U.S. Census Bureau.</p>
+                </div>
+
+                <div class="tech-card" onclick="openModal('fortranModal')">
+                    <h3><i class="fas fa-code"></i> FORTRAN (1957, IBM)</h3>
+                    <p>The first widely adopted high-level programming language for scientific and engineering computations.</p>
+                </div>
+
+                <div class="tech-card" onclick="openModal('cobolModal')">
+                    <h3><i class="fas fa-file-alt"></i> COBOL (1959)</h3>
+                    <p>A business-oriented high-level programming language.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- THIRD GENERATION -->
+        <div class="generation-content" id="content-3">
+            <h2>Third Generation Station (1960s-1970s)</h2>
+            <p>The invention of integrated circuits (1958-1959) and minicomputers like the DEC PDP-8 (1965) made computers more compact, 
+            affordable, and reliable. Computing expanded beyond large institutions, enabling smaller organizations and universities to adopt 
+            digital technology.</p>
+
+            <div class="tech-features">
+                <div class="tech-card" onclick="openModal('icModal')">
+                    <h3><i class="fas fa-microchip"></i> Integrated Circuit (1958)</h3>
+                    <p>Packing multiple transistors and other components on a single chip.</p>
+                </div>
+
+                <div class="tech-card" onclick="openModal('pdp8Modal')">
+                    <h3><i class="fas fa-desktop"></i> DEC PDP-8 Minicomputer (1965)</h3>
+                    <p>The first commercially successful minicomputer.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- FOURTH GENERATION -->
+        <div class="generation-content" id="content-4">
+            <h2>Fourth Generation Station (1970s-Present)</h2>
+            <p>Microprocessors and personal computers revolutionized accessibility. Key innovations include the Intel 4004 (1971), Apple II 
+            (1977), IBM PC (1981), Windows 1.0 (1985), and the World Wide Web (1989-1991). These technologies brought computing to individuals, 
+            small businesses, and transformed communication, work, and education.</p>
+
+            <div class="tech-features">
+                <div class="tech-card" onclick="openModal('intel4004Modal')">
+                    <h3><i class="fas fa-microchip"></i> Intel 4004 Microprocessor (1971)</h3>
+                    <p>Intel's first microprocessor, enabling the start of personal computing.</p>
+                </div>
+
+                <div class="tech-card" onclick="openModal('apple2Modal')">
+                    <h3><i class="fas fa-desktop"></i> Apple II (1977)</h3>
+                    <p>The first affordable computer for individuals and small businesses.</p>
+                </div>
+
+                <div class="tech-card" onclick="openModal('ibmpcModal')">
+                    <h3><i class="fas fa-desktop"></i> IBM PC (1981)</h3>
+                    <p>Standardized personal computers that shaped the PC industry.</p>
+                </div>
+
+                <div class="tech-card" onclick="openModal('windowsModal')">
+                    <h3><i class="fas fa-window-maximize"></i> Microsoft Windows 1.0 (1985)</h3>
+                    <p>The first major graphical operating system from Microsoft.</p>
+                </div>
+
+                <div class="tech-card" onclick="openModal('wwwModal')">
+                    <h3><i class="fas fa-globe"></i> World Wide Web (1991)</h3>
+                    <p>The Web revolutionized communication and information sharing worldwide.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- FIFTH GENERATION -->
+        <div class="generation-content" id="content-5">
+            <h2>Fifth Generation Station (1990s-Present & Beyond)</h2>
+            <p>The modern era focuses on mobility, AI, cloud computing, and quantum technology. Landmark innovations include IBM ThinkPad 
+                (1992), Amazon AWS Cloud (2006), iPhone (2007), Deep Learning breakthroughs (2012), ChatGPT (2022), and Google Sycamore 
+                Quantum Computer (2019). These developments changed how people work, communicate, and interact with computers.</p>
+
+            <div class="tech-features">
+                <div class="tech-card" onclick="openModal('thinkpadModal')">
+                    <h3><i class="fas fa-laptop"></i> IBM ThinkPad (1992)</h3>
+                    <p>Portable laptops that revolutionized computing on-the-go.</p>
+                </div>
+
+                <div class="tech-card" onclick="openModal('awsModal')">
+                    <h3><i class="fas fa-cloud"></i> Amazon AWS Cloud (2006)</h3>
+                    <p>Cloud computing making tech accessible globally.</p>
+                </div>
+
+                <div class="tech-card" onclick="openModal('iphoneModal')">
+                    <h3><i class="fas fa-mobile-alt"></i> iPhone (2007)</h3>
+                    <p>Smartphones reshaping communication and technology.</p>
+                </div>
+
+                <div class="tech-card" onclick="openModal('deeplearningModal')">
+                    <h3><i class="fas fa-robot"></i> Deep Learning Breakthrough (2012)</h3>
+                    <p>AlexNet demonstrates the power of modern AI.</p>
+                </div>
+
+                <div class="tech-card" onclick="openModal('chatgptModal')">
+                    <h3><i class="fas fa-comment"></i> ChatGPT (2022)</h3>
+                    <p>Generative AI changing human-computer interaction.</p>
+                </div>
+
+                <div class="tech-card" onclick="openModal('quantumModal')">
+                    <h3><i class="fas fa-atom"></i> Google Sycamore Quantum Computer (2019)</h3>
+                    <p>Quantum computing expands computing potential beyond classical limits.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Early Development Modals -->
+    <div id="abacusModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('abacusModal')">&times;</span>
+            <div class="modal-body">
+                <img src="assets/abacus.jpg" alt="Abacus">
+                <div class="modal-text">
+                    <h2>Abacus (~3000 BC)</h2>
+                    <p>Enabled reliable calculations in trade, astronomy, and education. Improved memory, concentration, and numerical skills.</p>
+                </div>
+            </div>
+            <a href="https://www.britannica.com/technology/abacus-calculating-device" target="_blank" class="readmore">READ MORE</a>
+        </div>
+    </div>
+
+    <div id="analyticalModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('analyticalModal')">&times;</span>
+            <div class="modal-body">
+                <img src="assets/analytical engine.jpg" alt="Analytical Engine">
+                <div class="modal-text">
+                    <h2>Analytical Engine (1837, Charles Babbage)</h2>
+                    <p>First design of a general-purpose programmable machine. Introduced the idea of separation of memory and processor, loops, branching, and programmability.</p>
+                </div>
+            </div>
+            <a href="https://www.thoughtco.com/first-computer-charles-babbages-1221836" target="_blank" class="readmore">READ MORE</a>
+        </div>
+    </div>
+
+    <!-- First Generation Modals -->
+    <div id="eniacModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('eniacModal')">&times;</span>
+            <div class="modal-body">
+                <img src="assets/eniac.png" alt="ENIAC">
+                <div class="modal-text">
+                    <h2>ENIAC (1946, USA)</h2>
+                    <p>Could perform 5,000 additions per second. Proved electronic computers were practical, used in military and scientific calculations.</p>
+                </div>
+            </div>
+            <a href="https://www.britannica.com/technology/ENIAC" target="_blank" class="readmore">READ MORE</a>
+        </div>
+    </div>
+
+    <div id="transistorModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('transistorModal')">&times;</span>
+            <div class="modal-body">
+                <img src="assets/transistor.jpg" alt="Transistor">
+                <div class="modal-text">
+                    <h2>Transistor (1947, Bell Labs)</h2>
+                    <p>Made computers smaller, cheaper, more energy-efficient. Marked the beginning of modern electronics.</p>
+                </div>
+            </div>
+            <a href="https://www.computerhistory.org/siliconengine/invention-of-the-point-contact-transistor/" target="_blank" class="readmore">READ MORE</a>
+        </div>
+    </div>
+
+    <!-- Second Generation Modals -->
+    <div id="univacModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('univacModal')">&times;</span>
+            <div class="modal-body">
+                <img src="assets/univac.webp" alt="UNIVAC">
+                <h2>UNIVAC (June 14, 1951, USA)</h2>
+                <p>The first commercial computer delivered to the U.S. Census Bureau. Used to predict the 1952 presidential election outcome and demonstrated commercial viability for businesses and governments.</p>
+            </div>
+            <a href="https://www.history.com/this-day-in-history/june-14/univac-computer-dedicated" target="_blank" class="readmore">READ MORE</a>
+        </div>
+    </div>
+
+    <div id="fortranModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('fortranModal')">&times;</span>
+            <div class="modal-body">
+                <img src="assets/fortran.avif" alt="FORTRAN">
+                <h2>FORTRAN (1957, IBM)</h2>
+                <p>The first widely adopted high-level programming language for scientific and engineering computations. Allowed humans to write code closer to natural math than machine code.</p>
+            </div>
+            <a href="https://www.britannica.com/technology/FORTRAN" target="_blank" class="readmore">READ MORE</a>
+        </div>
+    </div>
+
+    <div id="cobolModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('cobolModal')">&times;</span>
+            <div class="modal-body">
+                <img src="assets/cobol.webp" alt="COBOL">
+                <h2>COBOL (1959)</h2>
+                <p>A business-oriented high-level programming language. Automated payroll, banking, and financial systems; still in use today in some industries.</p>
+            </div>
+            <a href="https://www.ibm.com/think/topics/cobol" target="_blank" class="readmore">READ MORE</a>
+        </div>
+    </div>
+
+    <!-- Third Generation Modals -->
+    <div id="icModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('icModal')">&times;</span>
+            <div class="modal-body">
+                <img src="assets/integ circ.jpg" alt="Integrated Circuit">
+                <h2>Integrated Circuit (1958)</h2>
+                <p>Packing multiple transistors and other components on a single chip. Invented in the late 1950s by Jack Kilby and Robert Noyce.</p>
+                <p>Dramatically reduced size, cost, and power use; improved reliability. Enabled more powerful, compact computers and laid the foundation for modern microprocessors and PCs.</p>
+            </div>
+            <a href="https://www.nutsvolts.com/magazine/article/the-birth-of-the-integrated-circuit" target="_blank" class="readmore">READ MORE</a>
+        </div>
+    </div>
+
+    <div id="pdp8Modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('pdp8Modal')">&times;</span>
+            <div class="modal-body">
+                <img src="assets/pdp8.jpg" alt="DEC PDP-8">
+                <h2>DEC PDP-8 Minicomputer (1965)</h2>
+                <p>The PDP-8 was introduced in 1965. The first model sold for $18,000. Later versions incorporated improved electronics over the next decade.</p>
+                <p>The PDP-8 democratized computing by making it affordable for smaller organizations, research labs, and universities. This encouraged innovation in software and programming, expanding computing beyond governments and corporations.</p>
+            </div>
+            <a href="https://americanhistory.si.edu/collections/object/nmah_334635" target="_blank" class="readmore">READ MORE</a>
+        </div>
+    </div>
+
+    <!-- Fourth Generation Modals -->
+    <div id="intel4004Modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('intel4004Modal')">&times;</span>
+            <div class="modal-body">
+                <img src="assets/intel 4004.webp" alt="Intel 4004">
+                <h2>Intel 4004 Microprocessor (November 15, 1971)</h2>
+                <p>Intel's 4004 microprocessor began as a contract project for Japanese calculator company Busicom. Intel repurchased the rights to the 4004 from Busicom for a fraction of its eventual value.</p>
+                <p>This innovation marked the beginning of the personal computer revolution. Microprocessors enabled smaller, affordable computers for individuals and businesses.</p>
+            </div>
+            <a href="https://www.intel.com/content/www/us/en/history/virtual-vault/articles/the-intel-4004.html" target="_blank" class="readmore">READ MORE</a>
+        </div>
+    </div>
+
+    <div id="apple2Modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('apple2Modal')">&times;</span>
+            <div class="modal-body">
+                <img src="assets/Apple ii.webp" alt="Apple II">
+                <h2>Apple II (April 16, 1977)</h2>
+                <p>The first affordable computer for individuals and small businesses. Created by Apple Computer, Inc. (now Apple Inc.).</p>
+                <p>The Apple II made personal computing mainstream. Computers could now be used for education, entertainment, and home productivity.</p>
+            </div>
+            <a href="https://www.britannica.com/technology/Apple-II" target="_blank" class="readmore">READ MORE</a>
+        </div>
+    </div>
+
+    <div id="ibmpcModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('ibmpcModal')">&times;</span>
+            <div class="modal-body">
+                <img src="assets/ibm pc.jpg" alt="IBM PC">
+                <h2>IBM PC (August 12, 1981)</h2>
+                <p>The IBM PC was introduced as a milestone in personal computing, creating a standardized platform that allowed rapid growth of the PC industry.</p>
+                <p>It also gave rise to the dominance of Microsoft and Intel in the personal computer market.</p>
+            </div>
+            <a href="https://americanhistory.si.edu/collections/object/nmah_1323282" target="_blank" class="readmore">READ MORE</a>
+        </div>
+    </div>
+
+    <div id="windowsModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('windowsModal')">&times;</span>
+            <div class="modal-body">
+                <img src="assets/WINDOWS 1.0.jpg" alt="Windows 1.0">
+                <h2>Microsoft Windows 1.0 (November 20, 1985)</h2>
+                <p>Windows 1.0 is the first major release of Microsoft Windows, a graphical operating system for personal computers.</p>
+                <p>It made computers accessible to everyday users who were unfamiliar with command-line interfaces and became the foundation for future Windows OS versions.</p>
+            </div>
+            <a href="https://microsoft.fandom.com/wiki/Windows_1.0" target="_blank" class="readmore">READ MORE</a>
+        </div>
+    </div>
+
+    <div id="wwwModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('wwwModal')">&times;</span>
+            <div class="modal-body">
+                <img src="assets/www.webp" alt="World Wide Web">
+                <h2>World Wide Web (Invented March 12, 1989, Released August 6, 1991)</h2>
+                <p>The Web was developed to automate information-sharing between scientists worldwide.</p>
+                <p>It revolutionized communication, enabling email, websites, e-commerce, and social media, becoming one of the most important inventions in modern human history.</p>
+            </div>
+            <a href="https://home.cern/science/computing/birth-web/short-history-web" target="_blank" class="readmore">READ MORE</a>
+        </div>
+    </div>
+
+    <!-- Fifth Generation Modals -->
+    <div id="thinkpadModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('thinkpadModal')">&times;</span>
+            <div class="modal-body">
+                <img src="assets/ibm-thinkpad.jpg" alt="IBM ThinkPad">
+                <h2>IBM ThinkPad (1992)</h2>
+                <p>The ThinkPad marked a turning point for mobile computing, with a simple yet iconic design, a signature pointing device, a vivid display, and strong processing power.</p>
+                <p>Laptops enabled mobility, remote work, mobile classrooms, and on-the-go productivity, laying the foundation for today's culture of mobile computing.</p>
+            </div>
+            <a href="https://www.ibm.com/history/thinkpad" target="_blank" class="readmore">READ MORE</a>
+        </div>
+    </div>
+
+    <div id="awsModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('awsModal')">&times;</span>
+            <div class="modal-body">
+                <img src="assets/amazon cloud.jpg" alt="AWS Cloud">
+                <h2>Amazon AWS Cloud (March 2006)</h2>
+                <p>Amazon Web Services provides cloud capabilities that help organizations transform industries and lives.</p>
+                <p>Cloud computing enables businesses to scale, innovate faster, and access powerful computing resources from virtually anywhere.</p>
+            </div>
+            <a href="https://aws.amazon.com/about-aws/" target="_blank" class="readmore">READ MORE</a>
+        </div>
+    </div>
+
+    <div id="iphoneModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('iphoneModal')">&times;</span>
+            <div class="modal-body">
+                <img src="assets/iphone.webp" alt="iPhone">
+                <h2>iPhone (June 29, 2007)</h2>
+                <p>The iPhone transformed daily life by introducing mobile apps, high-quality photography, and seamless internet access on handheld devices.</p>
+                <p>It reshaped industries like entertainment, commerce, education, and social media, marking the beginning of the smartphone era.</p>
+            </div>
+            <a href="https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone" target="_blank" class="readmore">READ MORE</a>
+        </div>
+    </div>
+
+    <div id="deeplearningModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('deeplearningModal')">&times;</span>
+            <div class="modal-body">
+                <img src="assets/deep learning.png" alt="AlexNet">
+                <h2>Deep Learning Breakthrough (2012, AlexNet)</h2>
+                <p>AlexNet won the ImageNet 2012 challenge, proving neural networks could outperform traditional algorithms.</p>
+                <p>This success accelerated AI research in speech recognition, self-driving cars, medical imaging, and natural language processing.</p>
+            </div>
+            <a href="https://www.pinecone.io/learn/series/image-search/imagenet/" target="_blank" class="readmore">READ MORE</a>
+        </div>
+    </div>
+
+    <div id="chatgptModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('chatgptModal')">&times;</span>
+            <div class="modal-body">
+                <img src="assets/chatgpt.avif" alt="ChatGPT">
+                <h2>ChatGPT (November 30, 2022)</h2>
+                <p>OpenAI's ChatGPT quickly became popular for generating content such as text, images, and videos using machine learning.</p>
+                <p>Generative AI transformed interactions with computers, assisting with education, content creation, programming, and customer service.</p>
+            </div>
+            <a href="https://medium.com/aimonks/google-bard-9126747fbc95" target="_blank" class="readmore">READ MORE</a>
+        </div>
+    </div>
+
+    <div id="quantumModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('quantumModal')">&times;</span>
+            <div class="modal-body">
+                <img src="assets/Google_Sycamore_quantum_computer.jpg" alt="Google Sycamore">
+                <h2>Google Sycamore Quantum Computer (October 2019)</h2>
+                <p>Google achieved quantum supremacy by performing calculations impossible for classical computers.</p>
+                <p>This demonstrates quantum computing's potential for breakthroughs in cryptography, medicine, finance, and scientific simulations.</p>
+            </div>
+            <a href="https://www.sciencenews.org/article/google-quantum-supremacy-claim-controversy-top-science-stories-2019-yir" target="_blank" class="readmore">READ MORE</a>
+        </div>
+    </div>
+
+    <footer id="about">
+        <div class="footer-content">
+            <div class="about-us">
+                <h3>About The Conductors</h3>
+                <p>We are two passionate developers driving the Computer History Express 
+                from PLSP with a dream of becoming an engineer.</p>
+                
+                <div class="developers">
+                    <div class="developer">
+                        <a href="https://www.facebook.com/james.kian.ilagan.don/" target="_blank" class="developer-link">
+                            <div class="developer-icon">
+                                <img src="assets/james.jpg" alt="James Kian Don">
+                            </div>
+                        </a>
+                        <p>James Kian Don</p>
+                    </div>
+                    
+                    <div class="developer">
+                        <a href="https://www.facebook.com/jeorge.assis00" target="_blank" class="developer-link">
+                            <div class="developer-icon">
+                                <img src="assets/assis.jpg" alt="Jeorge Assis">
+                            </div>
+                        </a>
+                        <p>Jeorge Assis Malabanan</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2025 CompHistoria Express. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

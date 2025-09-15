@@ -1,0 +1,912 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Press Start 2P', cursive, 'Courier New', monospace;
+}
+
+:root {
+  --primary: #083c6c;
+  --secondary: #f7b538;
+  --accent: #ff6b35;
+  --light: #f7e7ce;
+  --dark: #083c6c;
+  --transition: all 0.3s ease;
+}
+
+body {
+  background: var(--primary);
+  color: var(--light);
+  line-height: 1.6;
+  overflow-x: hidden;
+  image-rendering: pixelated;
+}
+
+/* ===========================
+   HEADER + NAVBAR
+=========================== */
+header {
+  background: var(--primary);
+  border-bottom: 4px solid var(--secondary);
+  padding: 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--light);
+  text-shadow: 2px 2px 0 var(--dark);
+}
+
+.logo i {
+  margin-right: 0.5rem;
+  color: var(--accent);
+}
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--secondary);
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 0.5rem;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+}
+
+.nav-links li {
+  margin-left: 1.5rem;
+}
+
+.nav-links a {
+  display: block;
+  padding: 0.5rem;
+  color: var(--light);
+  background: var(--primary);
+  border: 2px solid var(--secondary);
+  text-decoration: none;
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.nav-links a:hover {
+  background: #0a4a85;
+  color: var(--accent);
+}
+
+/* ===========================
+   HERO SECTION
+=========================== */
+.hero {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+.hero h1 {
+  margin-bottom: 1rem;
+  font-size: 2rem;
+  color: var(--secondary);
+  text-shadow: 3px 3px 0 var(--dark);
+}
+
+.hero p {
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+/* ===========================
+   TIMELINE + STATIONS
+=========================== */
+.timeline-container {
+  margin: 3rem 1rem 0;
+  position: relative;
+}
+
+.railway-track {
+  height: 12px;
+  margin: 3rem 1rem;
+  background: #3a5c7a;
+  border: 2px solid var(--dark);
+  position: relative;
+}
+
+.railway-track::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--accent),
+    var(--accent) 10px,
+    transparent 10px,
+    transparent 20px
+  );
+}
+
+.station-markers {
+  display: flex;
+  justify-content: space-between;
+  position: absolute;
+  top: -40px;
+  left: 0;
+  width: 100%;
+}
+
+.station {
+  width: 24px;
+  height: 24px;
+  background: var(--accent);
+  border: 2px solid var(--dark);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.station.active {
+  background: var(--secondary);
+  transform: scale(1.3);
+}
+
+.station::after {
+  content: '';
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 16px;
+  background: var(--secondary);
+}
+
+/* ===========================
+   TIMELINE BACKGROUND + POINTS
+=========================== */
+.hero-timeline-bg {
+  position: relative;
+  background: #0a4a85;
+  border: 4px solid var(--secondary);
+  color: var(--light);
+  overflow: hidden;
+}
+
+.hero-timeline-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('assets/trainstation.jpg') center/cover no-repeat;
+  filter: sepia(50%) contrast(150%) brightness(70%) hue-rotate(180deg);
+  opacity: 0.4;
+}
+
+.hero-timeline-bg > * {
+  position: relative;
+  z-index: 1;
+}
+
+.timeline-stations {
+  display: flex;
+  justify-content: space-between;
+  position: relative;
+}
+
+.station-point {
+  width: 120px;
+  text-align: center;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.station-point.active {
+  transform: scale(1.1);
+}
+
+.station-point.active .station-icon {
+  background: var(--primary);
+}
+
+.station-icon {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 1rem;
+  background: #0a4a85;
+  border: 2px solid var(--dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  transition: var(--transition);
+}
+
+.station-label {
+  display: inline-block;
+  min-width: 120px;
+  padding: 0.5rem;
+  background: var(--primary);
+  border: 2px solid var(--dark);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--secondary);
+  text-align: center;
+}
+
+/* ===========================
+   TRAIN
+=========================== */
+.railway-track {
+  height: 12px;
+  margin: 3rem 1rem;
+  background: #3a5c7a;
+  border: 2px solid var(--dark);
+  position: relative;
+}
+
+.railway-track::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--accent),
+    var(--accent) 10px,
+    transparent 10px,
+    transparent 20px
+  );
+}
+
+.station-markers {
+  display: flex;
+  justify-content: space-between;
+  position: absolute;
+  top: -40px;
+  left: 0;
+  width: 100%;
+  z-index: 5;
+}
+
+.station {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  background: var(--accent);
+  border: 2px solid var(--dark);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.station.active {
+  background: var(--secondary);
+  transform: scale(1.3);
+  z-index: 6;
+}
+
+.station::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 16px;
+  background: var(--secondary);
+}
+
+.train-slider {
+  position: absolute;
+  top: -45px;
+  left: 0;
+  width: 80px;
+  height: 40px;
+  z-index: 10;
+  cursor: pointer;
+  transition: left 0.7s ease;
+}
+
+.train {
+  width: 100%;
+  height: 100%;
+  background: var(--accent);
+  border: 2px solid var(--dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: var(--primary);
+  transition: var(--transition);
+  position: relative;
+}
+
+.train::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 10px;
+  width: 20px;
+  height: 20px;
+  background: #0a4a85;
+  border: 2px solid var(--dark);
+  border-radius: 2px;
+}
+
+.train::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  width: 8px;
+  height: 8px;
+  background: var(--secondary);
+  border-radius: 50%;
+  animation: light 2s infinite alternate;
+}
+
+@keyframes light {
+  from { opacity: 0.3; }
+  to   { opacity: 1; }
+}
+
+.train.moving {
+  animation: trainMove 0.7s infinite alternate;
+}
+
+@keyframes trainMove {
+  from { transform: translateX(0); }
+  to   { transform: translateX(3px); }
+}
+
+.station-point {
+  width: 120px;
+  text-align: center;
+  cursor: pointer;
+  transition: var(--transition);
+  position: relative;
+}
+
+.station-point.active {
+  transform: scale(1.1);
+  z-index: 6;
+}
+
+.station-point.active .station-icon {
+  background: var(--primary);
+  border-color: var(--secondary);
+}
+
+.station-icon {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 1rem;
+  background: #0a4a85;
+  border: 2px solid var(--dark);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  transition: var(--transition);
+}
+
+.station-label {
+  display: inline-block;
+  min-width: 120px;
+  padding: 0.5rem;
+  background: var(--primary);
+  border: 2px solid var(--dark);
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--secondary);
+  text-align: center;
+}
+
+
+.mobile-train-container {
+  display: none; 
+}
+
+@media (max-width: 768px) {
+  .railway-track,
+  .station-markers,
+  .train-slider {
+    display: none;
+  }
+  
+  .mobile-train-container {
+    display: flex;
+    justify-content: center;
+    margin: 2rem 0;
+  }
+  
+  .mobile-train {
+    width: 60px;
+    height: 30px;
+    background: var(--accent);
+    border: 2px solid var(--dark);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: var(--primary);
+    position: relative;
+  }
+  
+  .mobile-train::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: 8px;
+    width: 15px;
+    height: 15px;
+    background: #0a4a85;
+    border: 2px solid var(--dark);
+    border-radius: 2px;
+  }
+}
+/* ===========================
+   CONTENT AREA
+=========================== */
+.content-area {
+  max-width: 1000px;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  background: var(--primary);
+  border: 4px solid var(--secondary);
+  min-height: 300px;
+  position: relative;
+  overflow: hidden;
+}
+
+.content-area::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--accent);
+}
+
+.generation-content {
+  display: none;
+  animation: fadeIn 0.5s ease;
+}
+
+.generation-content.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.generation-content h2 {
+  margin-bottom: 1rem;
+  padding-left: 0.8rem;
+  font-size: 1.5rem;
+  color: var(--accent);
+  border-left: 4px solid var(--accent);
+  text-shadow: 2px 2px 0 var(--dark);
+}
+
+.generation-content p {
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+/* ===========================
+   TECH CARDS
+=========================== */
+.tech-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.tech-card {
+  position: relative;
+  background: #0a4a85;
+  border: 2px solid var(--dark);
+  padding: 1rem;
+  transition: var(--transition);
+  overflow: hidden;
+}
+
+.tech-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--accent);
+}
+
+.tech-card:hover {
+  background: #0f5ba3;
+  transform: translateY(-3px);
+}
+
+.tech-card h3 {
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+}
+
+.tech-card h3 i {
+  margin-right: 0.5rem;
+}
+
+/* ===========================
+   MODAL
+=========================== */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(8, 60, 108, 0.95);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  position: relative;
+  max-width: 500px;
+  width: 90%;
+  background: var(--primary);
+  border: 4px solid var(--secondary);
+  padding: 1.5rem;
+  text-align: center;
+  animation: fadeIn 0.3s ease;
+}
+
+.modal-content img {
+  max-width: 100%;
+  margin-bottom: 1rem;
+  border: 2px solid var(--dark);
+}
+
+.close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--secondary);
+  cursor: pointer;
+}
+
+.modal-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.modal-body img {
+  width: 100%;
+  max-width: 200px;
+  margin-bottom: 1rem;
+}
+
+.modal-text {
+  max-width: 400px;
+  width: 100%;
+}
+
+.readmore,
+.read-more-btn {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.6rem 1.2rem;
+  background: #0a4a85;
+  border: 2px solid var(--dark);
+  font-size: 0.8rem;
+  font-weight: bold;
+  color: var(--secondary);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.readmore:hover,
+.read-more-btn:hover {
+  background: var(--accent);
+  color: var(--primary);
+  transform: scale(1.05);
+}
+
+/* ===========================
+   CONTROLS
+=========================== */
+.station-controls {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.control-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem 1.2rem;
+  max-width: 250px;
+  background: #0a4a85;
+  border: 2px solid var(--dark);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--secondary);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.control-btn:hover {
+  background: var(--accent);
+  color: var(--primary);
+  transform: translateY(-2px);
+}
+
+.control-btn i {
+  margin-right: 0.5rem;
+}
+
+/* ===========================
+   FOOTER
+=========================== */
+footer {
+  background: var(--primary);
+  border-top: 4px solid var(--secondary);
+  padding: 2rem 1rem;
+  margin-top: 3rem;
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  text-align: center;
+}
+
+.about-us h3,
+.quick-links h3 {
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+  color: var(--accent);
+  text-shadow: 2px 2px 0 var(--dark);
+}
+
+.developers {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.developer-link {
+  display: inline-block;
+  transition: transform 0.3s ease;
+  border-color: #f7b538;
+}
+
+.developer-link:hover {
+  transform: scale(1.1);
+  border-color: #f7b538;
+}
+
+.developer-icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 0.5rem;
+  background: #0a4a85;
+  border: 2px solid var(--dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.developer-icon img {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  border: 2px solid var(--dark);
+}
+
+.quick-links ul {
+  list-style: none;
+}
+
+.quick-links li {
+  margin-bottom: 0.6rem;
+}
+
+.quick-links a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  color: var(--secondary);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.quick-links a:hover {
+  color: var(--accent);
+  transform: translateX(3px);
+}
+
+.quick-links a i {
+  margin-right: 0.5rem;
+}
+
+.copyright {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  font-size: 0.7rem;
+  color: var(--secondary);
+  text-align: center;
+  border-top: 2px solid #0a4a85;
+}
+
+/* ===========================
+   MUSIC TOGGLE
+=========================== */
+#music-toggle {
+  position: fixed;
+  bottom: 15px;
+  right: 15px;
+  background: #0a4a85;
+  border: 2px solid var(--dark);
+  padding: 8px 12px;
+  font-size: 0.8rem;
+  color: var(--secondary);
+  cursor: pointer;
+  transition: var(--transition);
+  z-index: 99;
+}
+
+#music-toggle:hover {
+  background: var(--accent);
+  color: var(--primary);
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+@media (max-width: 992px) {
+  nav {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 768px) {
+  /* NAVIGATION */
+  .menu-toggle { display: block; }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    margin-top: 1rem;
+    padding: 1rem;
+    background: var(--primary);
+    border: 2px solid var(--secondary);
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 100;
+  }
+
+  .nav-links.active { display: flex; }
+
+  .nav-links li {
+    margin: 0.5rem 0;
+    text-align: center;
+    width: 100%;
+  }
+
+  .nav-links a {
+    display: block;
+    padding: 0.8rem;
+    margin: 0.2rem 0;
+    text-align: center;
+  }
+
+  /* HERO */
+  .hero h1 { font-size: 1.5rem; }
+  .hero p  { font-size: 0.8rem; }
+
+  /* TIMELINE */
+  .timeline-stations {
+    flex-direction: column;
+    align-items: center;
+    margin-top: 2rem;
+  }
+
+  .station-point {
+    display: flex;
+    align-items: center;
+    margin: 1rem 0;
+    max-width: 300px;
+    width: 100%;
+  }
+
+  .station-icon {
+    flex-shrink: 0;
+    margin: 0 1rem 0 0;
+  }
+
+  .station-label {
+    flex: 1;
+    text-align: left;
+    min-width: auto;
+  }
+
+  .railway-track,
+  .station-markers {
+    display: none;
+  }
+
+  /* MOBILE TRAIN */
+  .train-slider { display: none; }
+
+  .mobile-train-container {
+    display: flex;
+    justify-content: center;
+    margin: 2rem 0;
+  }
+
+  .mobile-train {
+    width: 60px;
+    height: 100px;
+    margin: 0 auto;
+    background: var(--accent);
+    border: 2px solid var(--dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: var(--primary);
+    position: relative;
+  }
+
+  .mobile-train::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+  }
+}
